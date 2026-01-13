@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="text-center">
           <p className="mb-2">© 2024 Mi E-Commerce - Todos los derechos reservados</p>
           <p className="text-gray-400 text-sm">
-            Proyecto educativo con Next.js + Supabase
+           Iconos de Redes
           </p>
         </div>
       </div>

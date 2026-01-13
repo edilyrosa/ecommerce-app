@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useAuth } from '../../context/authContext';
 import { useRouter } from 'next/navigation';
 import Header from '../../components/Header';
-import Footer from '../../components/Footer';
 import toast from 'react-hot-toast';
 
 export default function Login() {
@@ -111,9 +110,9 @@ export default function Login() {
             </button>
           </div>
         </div>
+        
       </main>
-      
-      <Footer />
+
     </div>
   );
 }

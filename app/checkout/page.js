@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/authContext';
 import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import toast from 'react-hot-toast';
 import Cookies from 'js-cookie';
 import { CheckCircle } from 'lucide-react';
@@ -77,7 +76,6 @@ export default function Checkout() {
         <main className="flex-1 container mx-auto px-4 py-8">
           <p className="text-center text-gray-600">Cargando...</p>
         </main>
-        <Footer />
       </div>
     );
   }
@@ -158,7 +156,6 @@ export default function Checkout() {
         </div>
       </main>
       
-      <Footer />
     </div>
   );
 }

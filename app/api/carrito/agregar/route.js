@@ -1,3 +1,4 @@
+// /api/carrito/agregar/route.js
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { verificarToken } from '@/lib/auth';

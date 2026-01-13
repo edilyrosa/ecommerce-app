@@ -37,7 +37,7 @@ export function AuthProvider({ children }) {
     (async () => {
       await checkAuth();
     })();
-  }, []);
+  }, []);//al cargase mira si el usuario tiene cookie de token y si es valida
 
 
   const login = async (email, password) => {

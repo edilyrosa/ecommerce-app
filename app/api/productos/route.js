@@ -2,11 +2,11 @@
 //* ¿QUÉ HACE ESTE ARCHIVO EN RESUMEN?
 //* ============================================
 /*
-1. Alguien hace GET a http://localhost:3000/api/productos
+*1. Alguien hace GET a http://localhost:3000/api/productos
 2. Next.js ejecuta esta función GET()
 3. La función consulta Supabase: "Dame todos los productos con stock"
 4. Supabase responde con los datos
-5. La función devuelve esos datos como JSON
+*5. La función devuelve esos datos como JSON
 6. El navegador recibe el JSON
 
 FLUJO: Navegador → GET /api/productos → Next.js → Supabase → Respuesta
@@ -27,6 +27,7 @@ import { supabase } from '@/lib/supabase';
 // - GET = método HTTP (también puedes usar POST, PUT, DELETE, etc.)
 // - No recibe parámetros porque no necesitamos nada del requestexport async function GET() {
 export async function GET() {
+  
   try {
     // ==========================================
     // LOG DE DEBUG (opcional)
@@ -84,16 +85,19 @@ export async function GET() {
     // 1. Convierte el array a JSON
     // 2. Agrega el header Content-Type: application/json
     // 3. Devuelve código 200 (OK) por defecto
-    return NextResponse.json(productos || []);
+    //TODO DESCOMENTARLO: return NextResponse.json(productos || []);
     // El "|| []" significa: si productos es null, devuelve array vacío
 
+     //!QUITARLO LUEGO: ✅ CORS HEADERS AQUÍ (SOLO DESARROLLO)
+    const response = NextResponse.json(productos || []);
+    response.headers.set('Access-Control-Allow-Origin', '*');
+    response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    response.headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    return response;  
+    //!
+
   } catch (error) {
-    
-    //! ==========================================
-    //! MANEJO DE ERRORES INESPERADOS
-    //! ==========================================
-    // Este catch atrapa errores que no sean de Supabase
-    // Por ejemplo: error de sintaxis, error de red, etc.
+    // Este catch atrapa errores que no sean de Supa: sintaxis, error de red, etc.
     console.error('❌ Error en productos:', error);
     return NextResponse.json(
       { error: 'Error en el servidor'+ error.message },

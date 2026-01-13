@@ -1,9 +1,11 @@
+// app/api/carrito/eliminar/route.js
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { verificarToken } from '@/lib/auth';
 
-export async function DELETE(request) {
+export async function DELETE(request) {  // ← CAMBIAR A DELETE
   try {
+    // MISMO esquema que tu POST que FUNCIONA
     const authHeader = request.headers.get('authorization');
     
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -32,7 +34,22 @@ export async function DELETE(request) {
       );
     }
 
-    // Eliminar item del carrito
+    // Verificar que el item existe y pertenece al usuario
+    const { data: item } = await supabase
+      .from('carritos')
+      .select('*')
+      .eq('id', carritoId)
+      .eq('usuario_id', result.data.id)  // ← Seguridad
+      .single();
+
+    if (!item) {
+      return NextResponse.json(
+        { error: 'Item no encontrado o no autorizado' },
+        { status: 404 }
+      );
+    }
+
+    // ELIMINAR (igual estructura que tu POST)
     const { error } = await supabase
       .from('carritos')
       .delete()
@@ -47,7 +64,10 @@ export async function DELETE(request) {
       );
     }
 
-    return NextResponse.json({ message: 'Producto eliminado del carrito' });
+    return NextResponse.json({ 
+      message: 'Producto eliminado del carrito' 
+    });
+
   } catch (error) {
     console.error('Error en eliminar carrito:', error);
     return NextResponse.json(
